@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SOBAM Communications Workflow</title>
+  <meta name="description" content="A human-in-the-loop tool that turns source material into standardized SOBAM communications, with required human review at every stage.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles(14).css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand" href="#/workflow" aria-label="SOBAM Communications Workflow, go to workflow">
+        <span class="brand-title">SOBAM Communications Workflow</span>
+        <span class="brand-sub">School of Business and Management &middot; SUNY Brockport</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#/workflow" data-nav="workflow">Workflow</a></li>
+          <li><a href="#/history" data-nav="history">History</a></li>
+          <li><a href="#/settings" data-nav="settings">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="status-strip">
+      <div class="status-inner" id="statusStrip" aria-label="Current configuration">
+        <span class="status-item"><span class="status-label">AI assistant:</span> <strong id="statusAI">Loading&hellip;</strong></span>
+        <span class="status-item"><span class="status-label">Save location:</span> <strong id="statusSave">Loading&hellip;</strong></span>
+        <span class="status-item status-note">Human review is required at every stage. Nothing is published automatically.</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="view" class="view">
+      <noscript><p class="notice notice-danger">This tool needs JavaScript. Please enable JavaScript in your browser and reload this page.</p></noscript>
+      <p class="muted">Loading&hellip;</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Drafts are generated for human review and approval. Copying or downloading content does not post it anywhere; publishing remains a human action.</p>
+  </footer>
+
+  <!-- Shared UI regions -->
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <div id="busy" class="busy" hidden>
+    <div class="busy-card" role="alertdialog" aria-modal="true" aria-labelledby="busyTitle" aria-describedby="busyDetail">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 id="busyTitle" class="busy-title">Working&hellip;</h2>
+      <p id="busyDetail" class="busy-detail"></p>
+      <p class="busy-elapsed" id="busyElapsed" aria-hidden="true"></p>
+      <button type="button" class="btn btn-secondary" id="busyCancel">Cancel</button>
+    </div>
+  </div>
+
+  <dialog id="dlg" class="dlg" aria-labelledby="dlgTitle">
+    <form method="dialog" class="dlg-form" id="dlgForm" novalidate>
+      <header class="dlg-head">
+        <h2 id="dlgTitle">Dialog</h2>
+        <button type="button" class="icon-btn" id="dlgClose" aria-label="Close dialog">&times;</button>
+      </header>
+      <div class="dlg-body" id="dlgBody"></div>
+      <footer class="dlg-foot" id="dlgFoot"></footer>
+    </form>
+  </dialog>
+
+  <script src="app(14).js" defer></script>
+</body>
+</html>
